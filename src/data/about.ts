@@ -4,11 +4,8 @@ export const about = {
   subtitle:
     "Passionate about crafting beautiful digital experiences.",
 
-  description: `
-I'm a mechanical engineer, whose career revolve around: breaking down complex systems into efficient, reliable parts. 
-I am now taking that problem-solving mindset and applying it to Software Engineering.
-I enjoy building responsive, accessible and scalable applications that solve real business problems and reduce operational cost.
-
+  description: `I trained as a mechanical engineer, my career revolve around: breaking down complex systems into efficient, reliable parts. 
+I am now taking that problem-solving mindset and applying it to Software Engineering, enjoy building responsive, accessible and scalable applications that solve real business problems and reduce operational cost.
 My focus is creating user interfaces that are fast, maintainable and enjoyable to use.
 `,
 };

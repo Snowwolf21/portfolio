@@ -43,7 +43,7 @@ export default function FrontendGrid({ isActive = true, flipDuration = 0.7 }: Pr
               <motion.div
                 key={skill.name}
                 variants={skillVariants}
-                className="p-2 rounded-lg border border-accent/30 bg-amber-400 dark:bg-zinc-900/50 hover:border-accent-hover/20 hover:bg-white/10 dark:hover:bg-accent-hover/20 transition-[border-color,background-color,box-shadow] duration-300 group flex flex-col  h-auto  shadow-sm hover:shadow-lg"
+                className="p-2 rounded-lg border border-accent/30  dark:bg-zinc-900/50 hover:border-accent-hover/20 hover:bg-white/10 dark:hover:bg-accent-hover/20 transition-[border-color,background-color,box-shadow] duration-300 group flex flex-col  h-auto  shadow-sm hover:shadow-lg"
               >
                 <div className="flex flex-col justify-center items-center">
                   <div className="flex flex-col items-center">

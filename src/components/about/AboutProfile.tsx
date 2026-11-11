@@ -12,7 +12,7 @@ export default function AboutProfile() {
           alt="Akinkunmi Adeyinka"
           loading="eager"
           fill
-          sizes="(max-width: 1024px) 100vw, 600px"
+          sizes="(max-width: 1024px) 100vw, 520px"
           className="object-cover transition-transform duration-500 hover:scale-105"
         />
       </div>

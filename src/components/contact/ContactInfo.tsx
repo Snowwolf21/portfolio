@@ -19,12 +19,13 @@ export default function ContactInfo() {
       value: contact.phone,
       href: `https://wa.me/${contact.phone.replace(/\D/g, "").replace(/^0/, "234")}`,
     },
-    {
-      icon: <MapPin className="w-6 h-6 text-indigo-400" />,
-      label: "Location",
-      value: contact.location,
-      href: `https://maps.google.com/?q=${encodeURIComponent(contact.location)}`,
-    },
+    
+    // {
+    //   icon: <MapPin className="w-6 h-6 text-indigo-400" />,
+    //   label: "Location",
+    //   value: contact.location,
+    //   href: `https://maps.google.com/?q=${encodeURIComponent(contact.location)}`,
+    // },
   ];
 
   return (

@@ -28,8 +28,8 @@ export default function HeroImage() {
 
         {/* Floating Card 1: 2+ Years Experience (Bottom-Left) */}
         <div className="hidden md:block absolute left-2 sm:-left-4 md:-left-10 bottom-10 z-20">
-          <div className="bg-zinc-950/85 dark:bg-zinc-950/70 backdrop-blur-md rounded-2xl border border-white/10 p-4 shadow-xl flex flex-col gap-2 justify-center items-start text-left w-30">
-            <span className="text-3xl font-black text-transparent bg-clip-text bg-linear-to-r from-secondary to-primary">
+          <div className="bg-zinc-800/85 dark:bg-zinc-950/70 backdrop-blur-md rounded-2xl border border-white/10 p-4 shadow-xl flex flex-col gap-2 justify-center items-start text-left w-30">
+            <span className="text-3xl font-semibold text-transparent bg-clip-text bg-linear-to-r from-zinc-300 to-zinc-400 font-mono leading-none">
               3+
             </span>
             <span className="text-xs uppercase font-bold tracking-wider text-zinc-400 leading-tight mt-1">

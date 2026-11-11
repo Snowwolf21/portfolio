@@ -58,7 +58,7 @@ export default function ProjectGrid() {
       <motion.div
         layout={!reduceMotion}
         transition={{ duration: reduceMotion ? 0 : 0.8, ease }}
-        className="grid grid-cols-1 md:grid-cols-2 p-4 gap-4 md:gap-8 w-full"
+        className="grid grid-cols-1 lg:grid-cols-2 p-4 gap-4 md:gap-8 w-full"
       >
         {/* On every refresh: cards appear one after another */}
         {firstProjects.map((project, index) => (

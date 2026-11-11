@@ -69,7 +69,7 @@ function FieldError({ message, id }: { message?: string; id: string }) {
 // Background colours live in the state classes (not here) so they never
 // fight each other in the generated CSS.
 const baseInput =
-  "w-full rounded-xl border px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors duration-200 outline-none focus:outline-none focus-visible:outline-none focus:ring-0";
+  "w-full rounded-lg border px-4 py-3 text-sm md:text-base text-foreground placeholder:text-muted-foreground transition-colors duration-200 outline-none focus:outline-none focus-visible:outline-none focus:ring-0";
 
 const neutralBg = "bg-white/5 dark:bg-zinc-900/40";
 
@@ -427,7 +427,7 @@ export default function ContactForm() {
       <Button
         type="submit"
         disabled={isSending}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-accent/80 to-accent px-8 py-6 text-base font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:from-accent-hover/80 hover:to-accent-hover/80 disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-accent/80 to-accent px-8 py-6 mt-2 text-base font-medium text-primary-foreground shadow-md transition-all duration-300 hover:scale-[1.02] hover:from-accent/90 hover:to-accent disabled:pointer-events-none disabled:opacity-50 sm:w-auto"
       >
         <span>{isSending ? "Sending..." : "Send Message"}</span>
 

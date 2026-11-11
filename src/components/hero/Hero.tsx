@@ -12,7 +12,7 @@ export default function Hero() {
       className="relative flex items-center overflow-hidden text-foreground"
     >
       <Container>
-        <div className="grid grid-cols-1 gap-8 p-4 mt-40 sm:mt-48 lg:mt-56 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 p-2 md:p-4 mt-40 sm:mt-48 lg:mt-56 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, x: -32, y: 18 }}
             animate={{ opacity: 1, x: 0, y: 0 }}

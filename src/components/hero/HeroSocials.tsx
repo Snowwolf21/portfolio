@@ -32,7 +32,7 @@ export default function HeroButtons() {
 ]
   return (
     <motion.div
-      className="flex justify-center lg:justify-start flex-wrap gap-4 pt-2"
+      className="flex justify-center lg:justify-start flex-wrap gap-6 pt-2"
       variants={container}
       initial="hidden"
       animate="visible"
