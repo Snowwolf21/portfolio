@@ -8,7 +8,7 @@ export default function Navbar() {
 
       <Container>
 
-        <nav aria-label="Main" className="mt-4 rounded-2xl border border-border bg-nav-bg px-5 py-2.5 backdrop-blur-md">
+        <nav aria-label="Main" className="mt-4 rounded-lg border border-border bg-nav-bg px-5 py-2.5 backdrop-blur-md">
 
           <DesktopNav />
 
