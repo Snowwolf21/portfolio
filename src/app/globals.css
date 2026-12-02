@@ -70,26 +70,26 @@
   --radius: 0.625rem;
 
   /* Base surfaces */
-  --background: #f7f8fa;
-  --foreground: #111827;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
 
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #0a0a0a;
 
   --popover: #ffffff;
-  --popover-foreground: #111827;
+  --popover-foreground: #0a0a0a;
 
   /* Primary */
-  --primary: #111827;
+  --primary: #0a0a0a;
   --primary-foreground: #ffffff;
 
   /* Secondary */
-  --secondary: #e9eef3;
-  --secondary-foreground: #1f2937;
+  --secondary: #f2f2f2;
+  --secondary-foreground: #1a1a1a;
 
   /* Muted */
-  --muted: #e9eef3;
-  --muted-foreground: #526071;
+  --muted: #f2f2f2;
+  --muted-foreground: #5c5c5c;
 
   /* Accent / Brand */
   --accent: #087f73;
@@ -104,13 +104,13 @@
   --info: #2563eb;
 
   /* Component surfaces */
-  --card-bg: rgba(255, 255, 255, 0.88);
-  --card-border: #d8dee7;
-  --nav-bg: rgba(247, 248, 250, 0.92);
+  --card-bg: #ffffff;
+  --card-border: #e5e5e5;
+  --nav-bg: rgba(250, 250, 250, 0.85);
 
   /* Borders and controls */
-  --border: #d8dee7;
-  --input: #737f90;
+  --border: #e5e5e5;
+  --input: #8a8a8a;
   --ring: rgba(8, 127, 115, 0.55);
 
   /* Interactive semantic tokens */
@@ -120,8 +120,8 @@
   --focus-ring: var(--ring);
 
   /* Scrollbar */
-  --scrollbar-thumb: #aab5c3;
-  --scrollbar-track: #e9eef3;
+  --scrollbar-thumb: #c4c4c4;
+  --scrollbar-track: #f2f2f2;
 
   /* Charts */
   --chart-1: #087f73;
@@ -143,7 +143,7 @@
   /* Typography */
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
-  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+  --font-heading: var(--font-cabinet), var(--font-geist-sans), system-ui, sans-serif;
 }
 
 /* =========================================
@@ -155,30 +155,30 @@
   color-scheme: dark;
 
   /* Base surfaces */
-  --background: #0d1218;
-  --foreground: #e8edf3;
+  --background: #0a0a0a;
+  --foreground: #f2f2f2;
 
-  --card: #151d27;
-  --card-foreground: #e8edf3;
+  --card: #131313;
+  --card-foreground: #f2f2f2;
 
-  --popover: #151d27;
-  --popover-foreground: #e8edf3;
+  --popover: #131313;
+  --popover-foreground: #f2f2f2;
 
   /* Primary */
-  --primary: #e8edf3;
-  --primary-foreground: #0d1218;
+  --primary: #f2f2f2;
+  --primary-foreground: #0a0a0a;
 
   /* Secondary */
-  --secondary: #202b38;
-  --secondary-foreground: #e8edf3;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f2f2f2;
 
   /* Muted */
-  --muted: #202b38;
-  --muted-foreground: #a0adbc;
+  --muted: #1a1a1a;
+  --muted-foreground: #8f8f8f;
 
   /* Accent / Brand */
   --accent: #42d9c0;
-  --accent-foreground: #0d1218;
+  --accent-foreground: #0a0a0a;
   --accent-hover: #72e9d6;
   --accent-glow: rgba(66, 217, 192, 0.16);
 
@@ -189,13 +189,13 @@
   --info: #60a5fa;
 
   /* Component surfaces */
-  --card-bg: rgba(21, 29, 39, 0.90);
-  --card-border: rgba(232, 237, 243, 0.12);
-  --nav-bg: rgba(13, 18, 24, 0.92);
+  --card-bg: #131313;
+  --card-border: #222222;
+  --nav-bg: rgba(10, 10, 10, 0.8);
 
   /* Borders and controls */
-  --border: #303c49;
-  --input: #66758a;
+  --border: #222222;
+  --input: #555555;
   --ring: #42d9c0;
 
   /* Interactive semantic tokens */
@@ -205,8 +205,8 @@
   --focus-ring: var(--ring);
 
   /* Scrollbar */
-  --scrollbar-thumb: #3c4a5a;
-  --scrollbar-track: #0d1218;
+  --scrollbar-thumb: #2a2a2a;
+  --scrollbar-track: #0a0a0a;
 
   /* Charts */
   --chart-1: #42d9c0;
@@ -293,7 +293,8 @@
   /* Typography */
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
-  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+  --font-heading: var(--font-cabinet), var(--font-geist-sans), system-ui, sans-serif;
+  --font-display: var(--font-cabinet), var(--font-geist-sans), system-ui, sans-serif;
 
   /* Radius */
   --radius-sm: calc(var(--radius) * 0.6);

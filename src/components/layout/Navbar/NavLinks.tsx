@@ -11,7 +11,7 @@ interface NavLinksProps {
 }
 
 export default function NavLinks({ className, onLinkClick }: NavLinksProps) {
-  const [activeSection, setActiveSection] = useState<string>("#home");
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     const sectionIds = navigation
@@ -48,12 +48,13 @@ export default function NavLinks({ className, onLinkClick }: NavLinksProps) {
           <li key={item.href} className="relative flex flex-col items-center">
             <Link
               href={item.href}
+              aria-current={isActive ? "true" : undefined}
               onClick={() => {
                 setActiveSection(item.href)
                 onLinkClick?.()
               }}
-              className={`relative pb-1 text-sm md:text-md font-medium tracking-wide transition-colors duration-200 group
-                ${isActive ? "text-foreground/70" : "text-foreground/70 hover:text-foreground"}
+              className={`relative pb-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors duration-200 group
+                ${isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"}
               `}
             >
               {item.title}

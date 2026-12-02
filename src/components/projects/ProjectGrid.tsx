@@ -1,109 +1,123 @@
 "use client";
 
-import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  type Variants,
-} from "framer-motion";
-import { projects } from "@/data/projects";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import { projects, type ProjectKind } from "@/data/projects";
+import { socials } from "@/data/socials";
 import ProjectCard from "./ProjectCard";
-import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const INITIAL_COUNT = 2;
-const STAGGER = 0.12; // seconds between one card and the next
-const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const TABS: { kind: ProjectKind; label: string }[] = [
+  { kind: "personal", label: "Personal" },
+  { kind: "collaboration", label: "Collaborations" },
+];
+
+const github = socials.find((s) => s.name === "GitHub")?.href;
 
 export default function ProjectGrid() {
-  const [showAll, setShowAll] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [active, setActive] = useState<ProjectKind>("personal");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const firstProjects = projects.slice(0, INITIAL_COUNT);
-  const extraProjects = projects.slice(INITIAL_COUNT);
-  const hasMoreProjects = extraProjects.length > 0;
+  const list = projects.filter((p) => p.kind === active);
+  // Featured projects first, then the rest in data order.
+  const ordered = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
-  // `custom` is the card's position in its group, which becomes its delay,
-  // so cards appear one after another instead of all at once.
-  const cardVariants: Variants = {
-    hidden: reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 },
-    visible: (index: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduceMotion ? 0 : 0.55,
-        ease,
-        delay: reduceMotion ? 0 : index * STAGGER,
-      },
-    }),
-    exit: {
-      opacity: 0,
-      y: reduceMotion ? 0 : 12,
-      transition: { duration: reduceMotion ? 0 : 0.5},
-    },
+  // WAI-ARIA tabs: arrow keys move between tabs, Home/End jump to the ends.
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = TABS.length - 1;
+    const next =
+      e.key === "ArrowRight" ? (index === last ? 0 : index + 1)
+      : e.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      : e.key === "Home" ? 0
+      : e.key === "End" ? last
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    setActive(TABS[next].kind);
+    tabRefs.current[next]?.focus();
   };
 
-  // Plays each time a card scrolls into view (once per mount), so the
-  // sequence is seen even if the projects section is below the fold.
-  const reveal = {
-    variants: cardVariants,
-    initial: "hidden",
-    whileInView: "visible",
-    viewport: { once: true, amount: 0.2 },
-  } as const;
-
   return (
-    <div className="flex flex-col items-center gap-8">
-      {/* `layout` lets the grid and button glide when cards are added/removed */}
-      <motion.div
-        layout={!reduceMotion}
-        transition={{ duration: reduceMotion ? 0 : 0.8, ease }}
-        className="grid grid-cols-1 lg:grid-cols-2 p-4 gap-4 md:gap-8 w-full"
+    <MotionConfig reducedMotion="user">
+      <div
+        role="tablist"
+        aria-label="Project type"
+        className="mb-8 inline-flex rounded-full border border-border bg-card p-1"
       >
-        {/* On every refresh: cards appear one after another */}
-        {firstProjects.map((project, index) => (
-          <motion.div key={project.id} custom={index} {...reveal}>
-            <ProjectCard project={project} />
-          </motion.div>
-        ))}
+        {TABS.map((tab, i) => {
+          const selected = tab.kind === active;
+          const count = projects.filter((p) => p.kind === tab.kind).length;
+          return (
+            <button
+              key={tab.kind}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              role="tab"
+              id={`tab-${tab.kind}`}
+              aria-selected={selected}
+              aria-controls={`panel-${tab.kind}`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActive(tab.kind)}
+              onKeyDown={(e) => onKeyDown(e, i)}
+              className={cn(
+                "relative rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                selected ? "text-accent-foreground" : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              {selected && (
+                <motion.span
+                  layoutId="project-tab-pill"
+                  className="absolute inset-0 rounded-full bg-accent"
+                  transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
+                />
+              )}
+              <span className="relative">
+                {tab.label} <span className="opacity-70">({count})</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
-        {/* "Show More": the extra cards appear one after another too */}
-        <AnimatePresence>
-          {showAll &&
-            extraProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                custom={index}
-                exit="exit"
-                layout={!reduceMotion}
-                {...reveal}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-        </AnimatePresence>
-      </motion.div>
-
-      {hasMoreProjects && (
-        <motion.button
-          layout={!reduceMotion}
-          onClick={() => setShowAll((prev) => !prev)}
-          aria-expanded={showAll}
-          whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-          whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-          transition={{ duration: 0.3, ease }}
-          className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/15 hover:border-accent/40 bg-foreground/5 hover:bg-foreground/10 text-foreground font-medium rounded-xl transition-colors duration-300 cursor-pointer text-sm"
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          role="tabpanel"
+          id={`panel-${active}`}
+          aria-labelledby={`tab-${active}`}
+          tabIndex={0}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
+          className="space-y-6 outline-none md:space-y-8"
         >
-          <span>{showAll ? "Show Less" : "Show More"}</span>
-          <motion.span
-            animate={{ rotate: showAll ? 180 : 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.3, ease }}
-            className="inline-flex"
-          >
-            <ChevronDown className="w-4 h-4" />
-          </motion.span>
-        </motion.button>
-      )}
-    </div>
+          {list.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-border p-10 text-center">
+              <p className="font-display text-2xl font-bold text-foreground">
+                Team work, coming soon.
+              </p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+                Projects I&apos;ve contributed to with other developers will be
+                listed here.
+              </p>
+              {github && (
+                <a
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-block font-mono text-xs uppercase tracking-[0.06em] text-accent hover:underline"
+                >
+                  See my GitHub activity ↗
+                </a>
+              )}
+            </div>
+          ) : (
+            ordered.map((p) => <ProjectCard key={p.id} project={p} />)
+          )}
+        </motion.div>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

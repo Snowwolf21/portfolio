@@ -3,442 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Akinkunmi Adeyinka - Resume</title>
-  <!-- Google Fonts: Inter for clean sans-serif typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <title>Akinkunmi Adeyinka – Full-Stack Engineer – CV</title>
+  <!--
+    Source for public/cv.pdf. Single column on purpose: applicant tracking
+    systems parse it reliably. Must stay on ONE A4 page. Regenerate after editing:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --no-pdf-header-footer --print-to-pdf=public/cv.pdf "file://$PWD/public/resume.html"
+  -->
   <style>
-    /* Reset & CSS Variables */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    @page { size: A4; margin: 10mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --primary: #0f172a; /* Slate 900 */
-      --secondary: #334155; /* Slate 700 */
-      --muted: #64748b; /* Slate 500 */
-      --accent: #4f46e5; /* Indigo 600 */
-      --bg-sidebar: #f8fafc; /* Slate 50 */
-      --border: #e2e8f0; /* Slate 200 */
-      --text: #0f172a;
+      --text: #111111;
+      --muted: #555555;
+      --rule: #d9d9d9;
+      --accent: #087f73;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 9.3pt;
+      line-height: 1.34;
       color: var(--text);
-      line-height: 1.45;
-      font-size: 10pt;
-      background-color: #ffffff;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Page-specific sizing for single page printable PDF */
-    .resume-container {
-      width: 210mm;
-      height: 297mm;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 29% 71%;
-      background: white;
-      position: relative;
-    }
+    a { color: inherit; text-decoration: none; }
 
-    /* Left Sidebar Styling */
-    .sidebar {
-      background-color: var(--bg-sidebar);
-      border-right: 1px solid var(--border);
-      padding: 20mm 6mm 10mm 10mm;
-      display: flex;
-      flex-direction: column;
-      gap: 7mm;
-    }
+    header { margin-bottom: 3mm; }
+    h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .headline { font-size: 11pt; font-weight: 600; color: var(--accent); margin-top: 1mm; }
+    .contact { margin-top: 2mm; color: var(--muted); font-size: 9pt; }
+    .contact span + span::before { content: "  ·  "; color: var(--rule); }
 
-    .profile-photo {
-      width: 32mm;
-      height: 32mm;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid white;
-      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-      align-self: center;
+    section { margin-top: 3.4mm; }
+    h2 {
+      font-size: 9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1mm;
       margin-bottom: 2mm;
+      break-after: avoid;
     }
 
-    .sidebar-section-title {
-      font-size: 11pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 1.5mm;
-      margin-bottom: 2.5mm;
-    }
+    .summary { color: #222; }
 
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2.5mm;
-    }
+    .skills { display: grid; grid-template-columns: 34mm 1fr; row-gap: 0.8mm; }
+    .skills dt { font-weight: 700; }
 
-    .contact-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5mm;
-    }
+    .entry { margin-bottom: 2.4mm; break-inside: avoid; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+    .entry-title { font-weight: 700; font-size: 10.2pt; }
+    .entry-title .org { font-weight: 400; color: var(--muted); }
+    .entry-date { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+    .entry-meta { color: var(--muted); font-size: 8.8pt; margin-top: 0.3mm; }
+    .entry-meta a { color: var(--accent); }
 
-    .contact-label {
-      font-size: 7.5pt;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-
-    .contact-value, .contact-value a {
-      font-size: 9pt;
-      color: var(--secondary);
-      text-decoration: none;
-      word-break: break-all;
-    }
-
-    .contact-value a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .skills-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4mm;
-    }
-
-    .skills-category-title {
-      font-size: 9pt;
-      font-weight: 600;
-      color: var(--secondary);
-      margin-bottom: 1.5mm;
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5mm;
-    }
-
-    .skill-badge {
-      font-size: 8pt;
-      font-weight: 500;
-      background-color: white;
-      border: 1px solid var(--border);
-      color: var(--secondary);
-      padding: 0.8mm 2mm;
-      border-radius: 4px;
-    }
-
-    .education-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5mm;
-    }
-
-    .edu-degree {
-      font-size: 9pt;
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    .edu-school {
-      font-size: 8.5pt;
-      color: var(--muted);
-    }
-
-    /* Main Content Styling */
-    .main-content {
-      padding: 20mm 12mm 10mm 12mm;
-      display: flex;
-      flex-direction: column;
-      gap: 6mm;
-    }
-
-    .header {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5mm;
-    }
-
-    .name {
-      font-size: 24pt;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-    }
-
-    .title {
-      font-size: 13pt;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-
-    .summary-text {
-      font-size: 9.5pt;
-      color: var(--secondary);
-      line-height: 1.5;
-    }
-
-    .section-title {
-      font-size: 12pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 1.5mm;
-      margin-bottom: 3.5mm;
-    }
-
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4.5mm;
-    }
-
-    .project-item {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5mm;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .project-name {
-      font-size: 11pt;
-      font-weight: 600;
-      color: var(--primary);
-    }
-
-    .project-link {
-      font-size: 8.5pt;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    .project-tech {
-      font-size: 8.5pt;
-      color: var(--muted);
-      font-weight: 500;
-      font-style: italic;
-    }
-
-    .project-desc {
-      font-size: 9pt;
-      color: var(--secondary);
-      line-height: 1.4;
-    }
-
-    .project-bullet-list {
-      list-style-type: square;
-      padding-left: 4.5mm;
-      display: flex;
-      flex-direction: column;
-      gap: 1mm;
-    }
-
-    .project-bullet {
-      font-size: 9pt;
-      color: var(--secondary);
-      line-height: 1.4;
-    }
-
-    /* Printing Setup */
-    @page {
-      size: A4;
-      margin: 0;
-    }
-
-    @media print {
-      body {
-        background-color: white;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      
-      .resume-container {
-        width: 210mm;
-        height: 297mm;
-        margin: 0;
-        box-shadow: none;
-      }
-    }
+    ul { margin-top: 1mm; padding-left: 4.2mm; }
+    li { margin-bottom: 0.6mm; }
+    li::marker { color: var(--muted); }
   </style>
 </head>
 <body>
+  <header>
+    <h1>Akinkunmi Adeyinka</h1>
+    <p class="headline">Full-Stack Engineer (Frontend-focused) · React · Next.js · TypeScript · Node.js</p>
+    <p class="contact">
+      <span>Ibadan, Nigeria (open to remote)</span>
+      <span><a href="mailto:engakinkunmi@gmail.com">engakinkunmi@gmail.com</a></span>
+      <span>+234 706 058 0058</span>
+    </p>
+    <p class="contact">
+      <span><a href="https://snowwolfportfolio.vercel.app">snowwolfportfolio.vercel.app</a></span>
+      <span><a href="https://github.com/Snowwolf21">github.com/Snowwolf21</a></span>
+      <span><a href="https://linkedin.com/in/engakinkunmi">linkedin.com/in/engakinkunmi</a></span>
+    </p>
+  </header>
 
-  <div class="resume-container">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <!-- Profile Picture (Using their snowwolf.png from public folder) -->
-      <img src="snowwolf.png" alt="Akinkunmi Adeyinka" class="profile-photo">
-      
-      <!-- Contact Info -->
-      <div>
-        <h3 class="sidebar-section-title">Contact</h3>
-        <ul class="contact-list">
-          <li class="contact-item">
-            <span class="contact-label">Phone</span>
-            <span class="contact-value">+234 706 058 0058</span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-label">Email</span>
-            <span class="contact-value"><a href="mailto:snowwolf0231@gmail.com">snowwolf0231@gmail.com</a></span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-label">Location</span>
-            <span class="contact-value">Lagos, Nigeria</span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-label">GitHub</span>
-            <span class="contact-value"><a href="https://github.com/Snowwolf21" target="_blank">github.com/Snowwolf21</a></span>
-          </li>
-          <li class="contact-item">
-            <span class="contact-label">LinkedIn</span>
-            <span class="contact-value"><a href="https://linkedin.com/in/engakinkunmi" target="_blank">linkedin.com/engakinkunmi</a></span>
-          </li>
-        </ul>
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      Frontend-focused full-stack engineer: React, Next.js and TypeScript interfaces backed by Node.js, Express
+      and MongoDB. I've shipped three full-stack apps covering auth, role-based access and data aggregation. Before software,
+      I spent four years as a production manager leading a 20+ person team, so I know first-hand the operations
+      problems business software has to solve.
+    </p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt>      <dd>TypeScript, JavaScript (ES6+), HTML5, CSS3</dd>
+      <dt>Frontend</dt>       <dd>React, Next.js (App Router), Tailwind CSS, Zustand, Framer Motion, responsive &amp; accessible UI</dd>
+      <dt>Backend &amp; tools</dt> <dd>Node.js, Express, MongoDB (aggregation pipelines), Redis, REST APIs, JWT auth, Git, Vercel</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Stock Inventory Management <span class="org">· Full-stack operations app</span></p>
       </div>
+      <p class="entry-meta">
+        Next.js, TypeScript, Tailwind CSS, Zustand, MongoDB, JWT ·
+        <a href="https://stock-management-main.vercel.app">stock-management-main.vercel.app</a> ·
+        <a href="https://github.com/Snowwolf21/stock-management">GitHub</a>
+      </p>
+      <ul>
+        <li>Built an inventory and point-of-sale system with separate staff, manager and super-admin workspaces, secured by role-based JWT authentication.</li>
+        <li>Wrote MongoDB aggregation pipelines that turn stock levels and sales tickets into admin analytics (stock valuation, sales, team activity).</li>
+        <li>Built manager-promotion invites, a live cashier-sales feed through REST polling, and a searchable cross-role audit log, designed from first-hand experience reconciling stock by hand as an inventory clerk.</li>
+      </ul>
+    </div>
 
-      <!-- Skills -->
-      <div class="skills-group">
-        <h3 class="sidebar-section-title">Skills</h3>
-        
-        <div>
-          <h4 class="skills-category-title">Frontend</h4>
-          <div class="skills-list">
-            <span class="skill-badge">React</span>
-            <span class="skill-badge">Next.js</span>
-            <span class="skill-badge">TypeScript</span>
-            <span class="skill-badge">JavaScript</span>
-            <span class="skill-badge">Tailwind CSS</span>
-            <span class="skill-badge">Framer Motion</span>
-            <span class="skill-badge">HTML5/CSS3</span>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="skills-category-title">Backend & Tools</h4>
-          <div class="skills-list">
-            <span class="skill-badge">Node.js</span>
-            <span class="skill-badge">Express.js</span>
-            <span class="skill-badge">MongoDB</span>
-            <span class="skill-badge">Redis</span>
-            <span class="skill-badge">REST APIs</span>
-            <span class="skill-badge">JWT Auth</span>
-            <span class="skill-badge">Git / GitHub</span>
-            <span class="skill-badge">Vercel</span>
-          </div>
-        </div>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">RSS Feed Reader <span class="org">· Full-stack reading app</span></p>
       </div>
+      <p class="entry-meta">
+        Next.js, TypeScript, Tailwind CSS, Zustand, Redis, crypto-js ·
+        <a href="https://snowwolfrssfeed.vercel.app">snowwolfrssfeed.vercel.app</a> ·
+        <a href="https://github.com/Snowwolf21/frontpage_feed_reader_main">GitHub</a>
+      </p>
+      <ul>
+        <li>Built feed parsing, subscription management, read/unread tracking and saved articles from scratch.</li>
+        <li>Implemented JWT authentication and client-side encryption of user data with crypto-js. Used Redis for caching.</li>
+      </ul>
+    </div>
 
-      <!-- Education -->
-      <div>
-        <h3 class="sidebar-section-title">Education</h3>
-        <div class="education-item">
-          <span class="edu-degree">Bachelor of Engineering (B.Eng.)</span>
-          <span class="edu-school">Osun, Nigeria</span>
-        </div>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Personal Finance Dashboard <span class="org">· Data dashboard</span></p>
       </div>
-    </aside>
+      <p class="entry-meta">
+        Next.js, TypeScript, Tailwind CSS, Zustand ·
+        <a href="https://personal-finance-snowwolfdev.vercel.app">personal-finance-snowwolfdev.vercel.app</a> ·
+        <a href="https://github.com/Snowwolf21/personal-finance">GitHub</a>
+      </p>
+      <ul>
+        <li>Built income/expense tracking and budgets with URL-synced filters (every view is shareable) and responsive CSS Grid data tables.</li>
+      </ul>
+    </div>
 
-    <!-- Main Content Area -->
-    <main class="main-content">
-      <!-- Header -->
-      <header class="header">
-        <h1 class="name">Akinkunmi Adeyinka</h1>
-        <h2 class="title">Frontend Engineer</h2>
-      </header>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">AI Coding Assistant <span class="org">· Browser-based agent</span></p>
+      </div>
+      <p class="entry-meta">React, TypeScript, Express, OpenAI API, Server-Sent Events, Web Workers</p>
+      <ul>
+        <li>Built an in-browser coding assistant that writes and edits project files, streaming responses in real time over Server-Sent Events.</li>
+        <li>Ran generated code safely in sandboxed Web Workers. Managed async streaming state with custom React hooks.</li>
+      </ul>
+    </div>
+  </section>
 
-      <!-- Profile Summary -->
-      <section>
-        <p class="summary-text">
-          Passionate and detail-oriented Frontend Engineer with over 2 years of experience specializing in React, Next.js, and TypeScript. Adept at designing and building highly responsive, accessible, and scalable web applications that bridge creative concepts and functional performance. Focused on implementing clean codebase structures, state management architectures, and premium, interactive user interfaces to optimize user engagement and performance metrics.
-        </p>
-      </section>
+  <section>
+    <h2>Experience</h2>
 
-      <!-- Experience / Projects -->
-      <section>
-        <h3 class="section-title">Selected Projects</h3>
-        
-        <div class="project-list">
-          <!-- Project 1 -->
-          <div class="project-item">
-            <div class="project-header">
-              <h4 class="project-name">RSS Feed Reader</h4>
-              <a href="https://snowwolfrssfeed.vercel.app" class="project-link" target="_blank">snowwolfrssfeed.vercel.app</a>
-            </div>
-            <div class="project-tech">Next.js, TypeScript, Tailwind, Zustand, Redis, Crypto-JS</div>
-            <p class="project-desc">
-              Developed a modern, feature-rich RSS feed reader built from scratch, providing seamless subscription management and content consumption.
-            </p>
-            <ul class="project-bullet-list">
-              <li class="project-bullet">Engineered full-stack features using Next.js, Zustand for global state management, and Redis for caching.</li>
-              <li class="project-bullet">Designed and implemented user authentication via JWT and client-side end-to-end encryption/decryption using crypto-js.</li>
-              <li class="project-bullet">Built a premium, responsive UI featuring real-time read/unread article tracking.</li>
-            </ul>
-          </div>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Full-Stack Engineer <span class="org">· Independent, full-time</span></p>
+        <p class="entry-date">2026 – Present</p>
+      </div>
+      <ul>
+        <li>Left production management to focus full-time on software engineering. I design, build and deploy full-stack web apps end to end (see Projects), with typed TypeScript, a Git workflow, accessible UI and continuous deployment on Vercel.</li>
+      </ul>
+    </div>
 
-          <!-- Project 2 -->
-          <div class="project-item">
-            <div class="project-header">
-              <h4 class="project-name">AI Coding Agent</h4>
-              <span class="project-tech">React, OpenAI API, TypeScript, Express, Web Workers</span>
-            </div>
-            <p class="project-desc">
-              Created an interactive, browser-based AI coding assistant capable of autonomously writing and editing project files.
-            </p>
-            <ul class="project-bullet-list">
-              <li class="project-bullet">Developed streaming responses using Server-Sent Events (SSE) to display code generation in real time.</li>
-              <li class="project-bullet">Architected robust asynchronous state management utilizing custom React hooks and references.</li>
-              <li class="project-bullet">Designed sandboxed code execution environments inside Web Workers, allowing safe in-browser script testing.</li>
-              <li class="project-bullet">Optimized model prompt structures and token consumption, lowering API overhead and latencies.</li>
-            </ul>
-          </div>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Production Manager <span class="org">· Owu Crown Food and Beverages Ltd, Ibadan</span></p>
+        <p class="entry-date">Sep 2022 – 2026</p>
+      </div>
+      <ul>
+        <li>Led a 20+ person production department, coordinating shifts, priorities and maintenance across the plant.</li>
+        <li>Diagnosed failures on compressors, PET blowing and filling lines, pumps and motors with root-cause troubleshooting, the same discipline I now apply to debugging software.</li>
+      </ul>
+    </div>
 
-          <!-- Project 3 -->
-          <div class="project-item">
-            <div class="project-header">
-              <h4 class="project-name">Stock Inventory Management System</h4>
-              <a href="https://stock-management-main.vercel.app" class="project-link" target="_blank">stock-management-main.vercel.app</a>
-            </div>
-            <div class="project-tech">Next.js, TypeScript, Tailwind, Zustand, MongoDB, REST APIs, JWT Auth</div>
-            <p class="project-desc">
-              Built a comprehensive stock inventory and order tracking solution tailored to streamline warehouse operations and analytics.
-            </p>
-            <ul class="project-bullet-list">
-              <li class="project-bullet">Structured order flow pipelines with real-time data polling using REST APIs and secure role-based JWT authentication.</li>
-              <li class="project-bullet">Crafted a responsive dashboard with CSS Grid and Flexbox, providing quick accessibility to stock metrics.</li>
-              <li class="project-bullet">Wrote optimized MongoDB aggregation pipelines to process inventory levels and sales data into analytics.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">Inventory Clerk (NYSC) <span class="org">· Delony Group Ltd, Ipokia</span></p>
+        <p class="entry-date">Aug 2021 – Jul 2022</p>
+      </div>
+      <p class="entry-meta">Stock counts, reconciliation against records and warehouse organisation.</p>
+    </div>
+  </section>
 
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <p class="entry-title">B.Eng, Mechanical Engineering <span class="org">· Osun State University</span></p>
+        <p class="entry-date">2014 – 2021</p>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

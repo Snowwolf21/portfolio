@@ -1,30 +1,14 @@
 export const about = {
-  title: "About Me",
+  statement: "I build software the way I kept production lines running.",
 
-  subtitle:
-    "Passionate about crafting beautiful digital experiences.",
+  description: `I'm a mechanical engineer by training. I spent four years running a 20+ person production floor before leaving to work on software full-time. The job is the same in both: break complex systems into reliable parts, find what fails, and fix it before it costs money.
 
-  description: `I trained as a mechanical engineer, my career revolve around: breaking down complex systems into efficient, reliable parts. 
-I am now taking that problem-solving mindset and applying it to Software Engineering, enjoy building responsive, accessible and scalable applications that solve real business problems and reduce operational cost.
-My focus is creating user interfaces that are fast, maintainable and enjoyable to use.
-`,
+I bring that mindset to full-stack work, mostly on the frontend. I build interfaces with React, Next.js and TypeScript and the APIs behind them with Node.js and MongoDB, and I'm drawn to the problems I've seen first-hand on the floor: inventory, operations and the dashboards people rely on to make decisions.`,
+
+  // Real, checkable numbers only.
+  facts: [
+    { value: "20+", label: "People led in production" },
+    { value: "4 yrs", label: "Managing production" },
+    { value: "3", label: "Full-stack apps shipped" },
+  ],
 };
-
-export const metrics = [
-  {
-    label: "Years Experience",
-    value: "3+",
-  },
-  {
-    label: "Projects",
-    value: "15+",
-  },
-  {
-    label: "Technologies",
-    value: "20+",
-  },
-  {
-    label: "Happy Clients",
-    value: "10+",
-  },
-];

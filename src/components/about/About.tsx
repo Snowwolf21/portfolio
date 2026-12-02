@@ -1,39 +1,31 @@
-"use client";
-
-import { MotionConfig, motion } from "framer-motion";
-import Container from "../layout/Container";
-import AboutInfo from "./AboutInfo";
-import AboutProfile from "./AboutProfile";
+import Section from "../layout/Section";
 import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
 import { about } from "@/data/about";
-import { slideIn, staggerContainer, VIEWPORT } from "@/lib/motion";
 
 export default function About() {
   return (
-    // reducedMotion="user" automatically removes movement for people who
-    // enabled "reduce motion" in their OS, so you don't handle it by hand here.
-    <MotionConfig reducedMotion="user">
-      <section id="about" className="py-20">
-        <Container>
-          <SectionHeading title={about.title} subtitle={about.subtitle} />
+    <Section id="about">
+      <SectionHeading index={1} label="About" title={about.statement} />
 
-          <motion.div
-            className="mt-4 grid items-center gap-4 md:mt-10 lg:grid-cols-2"
-            variants={staggerContainer(0.15)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT}
-          >
-            <motion.div variants={slideIn("left")}>
-              <AboutInfo />
-            </motion.div>
+      <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <p className="whitespace-pre-line text-base leading-relaxed text-muted-foreground md:text-lg">
+          {about.description.trim()}
+        </p>
 
-            <motion.div variants={slideIn("right")}>
-              <AboutProfile />
-            </motion.div>
-          </motion.div>
-        </Container>
-      </section>
-    </MotionConfig>
+        <dl className="grid grid-cols-3 gap-px self-start overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-1">
+          {about.facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col-reverse bg-card p-5">
+              <dt className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                {fact.label}
+              </dt>
+              <dd className="font-display text-3xl font-bold tracking-[-0.02em] text-foreground md:text-4xl">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </Section>
   );
 }

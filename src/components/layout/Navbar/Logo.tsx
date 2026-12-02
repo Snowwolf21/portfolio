@@ -3,13 +3,10 @@ import Link from "next/link";
 export default function Logo() {
   return (
     <Link
-      href="/"
-      className="text-md md:text-lg text-foreground/70 font-semibold tracking-tight" >
-      <span className="text-accent/80 tracking-wider">&lt;</span>
-
-      SnowWolf
-
-      <span className="text-accent/80">/&gt;</span>
+      href="#home"
+      className="font-display text-xl font-extrabold tracking-[-0.03em] text-foreground italic"
+    >
+      Akinkunmi<span className="text-accent">.</span>
     </Link>
   );
 }

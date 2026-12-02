@@ -1,22 +1,27 @@
 "use client";
 
-import {ReactNode} from "react";
-
-import { useIntersection } from "@/hooks/useIntersection";
-
-import { reveal, fadeUp } from "@/lib/animations";
+import { ReactNode } from "react";
+import { motion, MotionConfig } from "framer-motion";
+import { fadeUp, VIEWPORT } from "@/lib/motion";
 
 interface Props {
   children: ReactNode;
   className?: string;
 }
 
-export default function Reveal({children,className}: Props) {
-  const { ref, visible } = useIntersection();
-
+/** Fades content up once when it scrolls into view. Respects reduced motion. */
+export default function Reveal({ children, className }: Props) {
   return (
-    <div ref={ref} className={`${className} ${ visible ? reveal : fadeUp}`}>
-      {children}
-    </div>
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        className={className}
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={VIEWPORT}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   );
 }
